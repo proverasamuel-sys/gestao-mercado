@@ -1,0 +1,458 @@
+  <!-- Página de Configurações -->
+      <main class="flex-1 p-4 lg:p-6 overflow-y-auto">
+        <div class="max-w-6xl mx-auto">
+          <div class="flex flex-col lg:flex-row gap-6">
+            
+            <!-- Menu lateral de configurações -->
+            <aside class="w-full lg:w-64 bg-card border border-border rounded-lg p-4 lg:sticky lg:top-6 lg:self-start">
+              <ul class="space-y-2 text-sm">
+                <li class="tab active" data-tab="geral">
+                  <i class="fas fa-cog w-5 text-center"></i>
+                  <span>Geral</span>
+                </li>
+                <li class="tab" data-tab="mercado">
+                  <i class="fas fa-store w-5 text-center"></i>
+                  <span>Mercado</span>
+                </li>
+                <li class="tab" data-tab="utilizadores">
+                  <i class="fas fa-users w-5 text-center"></i>
+                  <span>Utilizadores</span>
+                </li>
+                <li class="tab" data-tab="pagamentos">
+                  <i class="fas fa-credit-card w-5 text-center"></i>
+                  <span>Pagamentos</span>
+                </li>
+                <li class="tab" data-tab="pos">
+                  <i class="fas fa-cash-register w-5 text-center"></i>
+                  <span>POS</span>
+                </li>
+                <li class="tab" data-tab="seguranca">
+                  <i class="fas fa-shield-alt w-5 text-center"></i>
+                  <span>Segurança</span>
+                </li>
+                <li class="tab" data-tab="auditoria">
+                  <i class="fas fa-clipboard-list w-5 text-center"></i>
+                  <span>Auditoria</span>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- Conteúdo das configurações -->
+            <section class="flex-1 bg-card border border-border rounded-lg p-6">
+              
+              <!-- Seção Geral (ativa por padrão) -->
+              <div id="geral" class="tab-content active">
+                <h2 class="section-title">Informações Institucionais</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-1">Nome do Mercado</label>
+                    <input class="input" placeholder="Ex: Mercado KM 30" value="Mercado KM 30" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-1">Entidade Gestora</label>
+                    <input class="input" placeholder="Ex: Empresa de Gestão Municipal" value="Gestão Municipal de Mercados" />
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-1">Contacto</label>
+                    <input class="input" placeholder="Ex: +244 912 345 678" value="+244 923 456 789" />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-1">Email institucional</label>
+                    <input class="input" placeholder="Ex: mercado@gestao.ao" value="mercado.km30@gestao.ao" />
+                  </div>
+
+                  <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-text-secondary mb-1">Endereço físico</label>
+                    <textarea class="input" placeholder="Endereço completo" rows="3">Rua Principal, KM 30, Município de Viana, Luanda</textarea>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                  <button class="btn-primary">Guardar Alterações</button>
+                </div>
+              </div>
+
+              <!-- Seção Mercado -->
+              <div id="mercado" class="tab-content hidden">
+                <h2 class="section-title">Regras do Mercado</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                  <div class="setting-card">
+                    <label>Taxa diária (Kz)</label>
+                    <input type="number" class="input" value="500" />
+                    <p class="text-xs text-text-secondary mt-2">Valor cobrado por banca/dia</p>
+                  </div>
+
+                  <div class="setting-card">
+                    <label>Horário de funcionamento</label>
+                    <div class="flex gap-2">
+                      <input type="time" class="input" value="07:00" />
+                      <span class="flex items-center">às</span>
+                      <input type="time" class="input" value="18:00" />
+                    </div>
+                    <p class="text-xs text-text-secondary mt-2">Horário de abertura e fecho</p>
+                  </div>
+
+                  <div class="setting-card">
+                    <label>Fecho automático do dia</label>
+                    <select class="input">
+                      <option>Sim</option>
+                      <option>Não</option>
+                    </select>
+                    <p class="text-xs text-text-secondary mt-2">Fechar automaticamente às 18:00</p>
+                  </div>
+                </div>
+
+                <h2 class="section-title mt-8">Estrutura do Mercado</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div class="setting-card">
+                    <label>Número total de bancas</label>
+                    <input type="number" class="input" value="450" />
+                  </div>
+                  <div class="setting-card">
+                    <label>Número de sectores</label>
+                    <input type="number" class="input" value="5" />
+                  </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                  <button class="btn-primary">Guardar Configurações</button>
+                </div>
+              </div>
+
+              <!-- Seção Utilizadores -->
+              <div id="utilizadores" class="tab-content hidden">
+                <h2 class="section-title">Perfis de Acesso</h2>
+
+                <table class="w-full text-sm mt-4 border border-border rounded-lg overflow-hidden">
+                  <thead class="bg-background">
+                    <tr>
+                      <th class="p-3 text-left">Perfil</th>
+                      <th class="p-3 text-center">Criar</th>
+                      <th class="p-3 text-center">Editar</th>
+                      <th class="p-3 text-center">Cobrar</th>
+                      <th class="p-3 text-center">Relatórios</th>
+                      <th class="p-3 text-center">Configurações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-t border-border">
+                      <td class="p-3 font-medium">Administrador</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-success">✔️</td>
+                    </tr>
+                    <tr class="border-t border-border bg-background/50">
+                      <td class="p-3 font-medium">Fiscal Chefe</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-warning">⚠️</td>
+                    </tr>
+                    <tr class="border-t border-border">
+                      <td class="p-3 font-medium">Fiscal</td>
+                      <td class="text-center text-danger">❌</td>
+                      <td class="text-center text-danger">❌</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-danger">❌</td>
+                      <td class="text-center text-danger">❌</td>
+                    </tr>
+                    <tr class="border-t border-border bg-background/50">
+                      <td class="p-3 font-medium">Consultor</td>
+                      <td class="text-center text-danger">❌</td>
+                      <td class="text-center text-danger">❌</td>
+                      <td class="text-center text-danger">❌</td>
+                      <td class="text-center text-success">✔️</td>
+                      <td class="text-center text-danger">❌</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <h2 class="section-title mt-8">Gestão de Utilizadores</h2>
+                <div class="mt-4 p-4 border border-border rounded-lg bg-background">
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <p class="font-medium">Total de utilizadores ativos</p>
+                      <p class="text-sm text-text-secondary">16 utilizadores no sistema</p>
+                    </div>
+                    <button class="btn-primary">
+                      <i class="fas fa-user-plus mr-2"></i>
+                      Novo Utilizador
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                  <button class="btn-primary">Actualizar Permissões</button>
+                </div>
+              </div>
+
+              <!-- Seção Pagamentos -->
+              <div id="pagamentos" class="tab-content hidden">
+                <h2 class="section-title">Formas de Pagamento</h2>
+
+                <div class="space-y-4 mt-4">
+                  <label class="flex items-center gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-primary" checked />
+                    <div>
+                      <p class="font-medium">Dinheiro (Fiscal + POS)</p>
+                      <p class="text-sm text-text-secondary">Pagamento em dinheiro via fiscal ou POS</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-center gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-primary" />
+                    <div>
+                      <p class="font-medium">Referência EMIS</p>
+                      <p class="text-sm text-text-secondary">Pagamento via referência bancária</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-center gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-primary" checked />
+                    <div>
+                      <p class="font-medium">Multicaixa Express</p>
+                      <p class="text-sm text-text-secondary">Pagamento via Multicaixa Express</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-center gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 text-primary" checked />
+                    <div>
+                      <p class="font-medium">Mobile Banking</p>
+                      <p class="text-sm text-text-secondary">Pagamento via aplicações móveis</p>
+                    </div>
+                  </label>
+                </div>
+
+                <h2 class="section-title mt-8">Configurações de Cobrança</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div class="setting-card">
+                    <label>Dia de vencimento</label>
+                    <select class="input">
+                      <option>5 de cada mês</option>
+                      <option>10 de cada mês</option>
+                      <option selected>15 de cada mês</option>
+                      <option>20 de cada mês</option>
+                      <option>Último dia do mês</option>
+                    </select>
+                  </div>
+                  <div class="setting-card">
+                    <label>Período de tolerância (dias)</label>
+                    <input type="number" class="input" value="3" />
+                  </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                  <button class="btn-primary">Guardar Configurações</button>
+                </div>
+              </div>
+
+              <!-- Seção POS -->
+              <div id="pos" class="tab-content hidden">
+                <h2 class="section-title">Configurações do POS</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                  <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-1">Tipo de POS</label>
+                    <select class="input">
+                      <option>POS Manual</option>
+                      <option selected>POS Integrado EMIS</option>
+                      <option>POS Automático</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-text-secondary mb-1">Registo de cobranças</label>
+                    <select class="input">
+                      <option selected>Registo automático de cobranças</option>
+                      <option>Registo manual</option>
+                      <option>Registo com confirmação</option>
+                    </select>
+                  </div>
+                </div>
+
+                <h2 class="section-title mt-8">Dispositivos POS</h2>
+                <div class="mt-4 space-y-3">
+                  <div class="flex items-center justify-between p-3 border border-border rounded-lg">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <i class="fas fa-cash-register text-primary"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">POS #001 - Sector A</p>
+                        <p class="text-sm text-text-secondary">Online • Fiscal: Maria Silva</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-success/10 text-success text-xs font-medium">Ativo</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 border border-border rounded-lg">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <i class="fas fa-cash-register text-primary"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">POS #002 - Sector B</p>
+                        <p class="text-sm text-text-secondary">Offline • Fiscal: João Pedro</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-danger/10 text-danger text-xs font-medium">Offline</span>
+                  </div>
+
+                  <div class="flex items-center justify-between p-3 border border-border rounded-lg">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <i class="fas fa-cash-register text-primary"></i>
+                      </div>
+                      <div>
+                        <p class="font-medium">POS #003 - Sector C</p>
+                        <p class="text-sm text-text-secondary">Online • Fiscal: Ana Costa</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-success/10 text-success text-xs font-medium">Ativo</span>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex justify-between">
+                  <button class="px-4 py-2 border border-border rounded-lg hover:bg-background">
+                    <i class="fas fa-sync mr-2"></i>
+                    Sincronizar POS
+                  </button>
+                  <button class="btn-primary">Guardar Configurações</button>
+                </div>
+              </div>
+
+              <!-- Seção Segurança -->
+              <div id="seguranca" class="tab-content hidden">
+                <h2 class="section-title">Segurança do Sistema</h2>
+
+                <div class="space-y-4 mt-4">
+                  <label class="flex items-start gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 mt-1 text-primary" checked />
+                    <div>
+                      <p class="font-medium">Registar todas as acções dos fiscais</p>
+                      <p class="text-sm text-text-secondary">Grava todas as operações realizadas pelos fiscais para auditoria</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 mt-1 text-primary" checked />
+                    <div>
+                      <p class="font-medium">Exigir PIN no POS</p>
+                      <p class="text-sm text-text-secondary">Exige autenticação com PIN para operações no POS</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 mt-1 text-primary" />
+                    <div>
+                      <p class="font-medium">Autenticação em dois factores</p>
+                      <p class="text-sm text-text-secondary">Exige verificação adicional para acesso administrativo</p>
+                    </div>
+                  </label>
+
+                  <label class="flex items-start gap-3 p-3 border border-border rounded-lg hover:bg-background cursor-pointer">
+                    <input type="checkbox" class="w-5 h-5 mt-1 text-primary" checked />
+                    <div>
+                      <p class="font-medium">Bloquear acesso após horário</p>
+                      <p class="text-sm text-text-secondary">Bloqueia acesso ao sistema fora do horário de funcionamento</p>
+                    </div>
+                  </label>
+                </div>
+
+                <h2 class="section-title mt-8">Backup de Dados</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                  <div class="setting-card">
+                    <label>Frequência de backup</label>
+                    <select class="input">
+                      <option>Diário</option>
+                      <option selected>Semanal</option>
+                      <option>Mensal</option>
+                    </select>
+                  </div>
+                  <div class="setting-card">
+                    <label>Último backup</label>
+                    <p class="text-lg font-semibold">14 Out 2023</p>
+                    <p class="text-xs text-text-secondary">23:45</p>
+                  </div>
+                  <div class="setting-card">
+                    <label>Próximo backup</label>
+                    <p class="text-lg font-semibold">21 Out 2023</p>
+                    <p class="text-xs text-text-secondary">00:00</p>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                  <button class="btn-primary">Guardar Configurações</button>
+                </div>
+              </div>
+
+              <!-- Seção Auditoria -->
+              <div id="auditoria" class="tab-content hidden">
+                <h2 class="section-title">Auditoria & Logs</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                  <div class="stat-card">
+                    <p class="text-sm text-text-secondary">Acções registadas</p>
+                    <h3 class="text-xl font-semibold">12.450</h3>
+                    <p class="text-xs text-text-secondary mt-1">Este mês</p>
+                  </div>
+
+                  <div class="stat-card">
+                    <p class="text-sm text-text-secondary">Diferenças de caixa</p>
+                    <h3 class="text-xl font-semibold text-danger">4</h3>
+                    <p class="text-xs text-text-secondary mt-1">Resolvidas: 3</p>
+                  </div>
+
+                  <div class="stat-card">
+                    <p class="text-sm text-text-secondary">Alertas de segurança</p>
+                    <h3 class="text-xl font-semibold text-warning">12</h3>
+                    <p class="text-xs text-text-secondary mt-1">Nenhum crítico</p>
+                  </div>
+                </div>
+
+                <h2 class="section-title mt-8">Últimas Acções Registadas</h2>
+                <div class="mt-4 space-y-3">
+                  <div class="p-3 border border-border rounded-lg">
+                    <div class="flex justify-between">
+                      <p class="font-medium">Login de administrador</p>
+                      <span class="text-xs text-text-secondary">Hoje, 14:30</span>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-1">IP: 192.168.1.100 • Dispositivo: Desktop</p>
+                  </div>
+
+                  <div class="p-3 border border-border rounded-lg">
+                    <div class="flex justify-between">
+                      <p class="font-medium">Alteração de taxa diária</p>
+                      <span class="text-xs text-text-secondary">Hoje, 13:15</span>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-1">De: 450 Kz • Para: 500 Kz • Por: João Manuel</p>
+                  </div>
+
+                  <div class="p-3 border border-border rounded-lg">
+                    <div class="flex justify-between">
+                      <p class="font-medium">Exportação de relatório</p>
+                      <span class="text-xs text-text-secondary">Hoje, 11:45</span>
+                    </div>
+                    <p class="text-sm text-text-secondary mt-1">Relatório mensal de cobranças • Por: Fiscal Maria</p>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                  <button class="btn-primary">
+                    <i class="fas fa-download mr-2"></i>
+                    Exportar Logs
+                  </button>
+                </div>
+              </div>
+
+            </section>
+          </div>
+        </div>
+      </main>

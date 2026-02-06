@@ -1,3 +1,490 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
 
-@import "tailwindcss";
+
+
+/* Configuração do tema */
+@theme {
+  /* Brand */
+  --color-primary: #FF7A00;
+  --color-primary-light: #FF9A3C;
+  --color-primary-dark: #E66E00;
+  
+  /* Dark blues (header / footer) */
+  --color-dark: #1F2437;
+  --color-dark-soft: #2B3148;
+  
+  /* Neutrals */
+  --color-background: #F5F6FA;
+  --color-card: #FFFFFF;
+  --color-border: #E4E6EB;
+  
+  /* Text */
+  --color-text-primary: #1F2933;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --color-text-inverse: #FFFFFF;
+  
+  /* Feedback */
+  --color-success: #22C55E;
+  --color-warning: #FFC107;
+  --color-danger: #EF4444;
+}
+
+/* Estilos CSS adicionais */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F6FA;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E4E6EB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Classes utilitárias customizadas */
+.bg-primary\/10 {
+  background-color: rgba(255, 122, 0, 0.1);
+}
+
+.bg-success\/10 {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+.bg-warning\/10 {
+  background-color: rgba(255, 193, 7, 0.1);
+}
+
+.bg-danger\/10 {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.bg-dark\/10 {
+  background-color: rgba(31, 36, 55, 0.1);
+}
+
+.hover\:bg-primary\/20:hover {
+  background-color: rgba(255, 122, 0, 0.2);
+}
+
+.hover\:bg-success\/20:hover {
+  background-color: rgba(34, 197, 94, 0.2);
+}
+
+.hover\:bg-warning\/20:hover {
+  background-color: rgba(255, 193, 7, 0.2);
+}
+
+.hover\:bg-danger\/20:hover {
+  background-color: rgba(239, 68, 68, 0.2);
+}
+
+/* Responsividade específica */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+  
+  .mobile-menu-open {
+    transform: translateX(0) !important;
+  }
+}
+
+/* Sidebar responsiva */
+.sidebar-mobile {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 50;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  display: none;
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animation-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animation-delay-300 {
+  animation-delay: 0.3s;
+}
+
+/* Garantir altura 100% em toda a hierarquia */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Sidebar mobile styles */
+.sidebar-mobile {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 16rem; /* w-64 */
+  background-color: #1F2437;
+  z-index: 50;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-mobile.mobile-menu-open {
+  transform: translateX(0);
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  display: none;
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F6FA;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E4E6EB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+
+/* Estilos CSS adicionais */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F6FA;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E4E6EB;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9CA3AF;
+    }
+    
+    /* Classes para opacidade das cores */
+    .bg-primary\/10 { background-color: rgba(255, 122, 0, 0.1); }
+    .bg-success\/10 { background-color: rgba(34, 197, 94, 0.1); }
+    .bg-warning\/10 { background-color: rgba(255, 193, 7, 0.1); }
+    .bg-danger\/10 { background-color: rgba(239, 68, 68, 0.1); }
+    .bg-dark\/10 { background-color: rgba(31, 36, 55, 0.1); }
+    
+    /* Modal styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: modalSlide 0.3s ease;
+    }
+    
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Card hover effects */
+    .space-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    /* Status indicators */
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+    
+    .status-free { background-color: #22C55E; }
+    .status-occupied { background-color: #FF7A00; }
+    .status-maintenance { background-color: #FFC107; }
+    .status-reserved { background-color: #3B82F6; }
+    
+    /* Tabs styling */
+    .tab-active {
+      border-bottom: 3px solid #FF7A00;
+      color: #FF7A00;
+      font-weight: 600;
+    }
+    
+    /* Map visualization */
+    .map-grid {
+      display: grid;
+      gap: 8px;
+    }
+    
+    .map-cell {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .map-cell:hover {
+      transform: scale(1.05);
+    }
+    
+    .map-cell.free { background-color: #DCFCE7; color: #166534; }
+    .map-cell.occupied { background-color: #FFEDD5; color: #9A3412; }
+    .map-cell.maintenance { background-color: #FEF3C7; color: #92400E; }
+    .map-cell.reserved { background-color: #DBEAFE; color: #1E40AF; }
+
+      /* Estilos CSS adicionais */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F6FA;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E4E6EB;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9CA3AF;
+    }
+    
+    /* Classes para opacidade das cores */
+    .bg-primary\/10 { background-color: rgba(255, 122, 0, 0.1); }
+    .bg-success\/10 { background-color: rgba(34, 197, 94, 0.1); }
+    .bg-warning\/10 { background-color: rgba(255, 193, 7, 0.1); }
+    .bg-danger\/10 { background-color: rgba(239, 68, 68, 0.1); }
+    .bg-dark\/10 { background-color: rgba(31, 36, 55, 0.1); }
+    
+    .hover\:bg-primary\/20:hover { background-color: rgba(255, 122, 0, 0.2); }
+    .hover\:bg-success\/20:hover { background-color: rgba(34, 197, 94, 0.2); }
+    .hover\:bg-warning\/20:hover { background-color: rgba(255, 193, 7, 0.2); }
+    .hover\:bg-danger\/20:hover { background-color: rgba(239, 68, 68, 0.2); }
+    
+    /* Responsividade específica */
+    @media (max-width: 768px) {
+      .mobile-hidden {
+        display: none !important;
+      }
+      .mobile-menu-open {
+        transform: translateX(0) !important;
+      }
+    }
+    
+    /* Sidebar responsiva */
+    .sidebar-mobile {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 40;
+      display: none;
+    }
+    
+    .overlay.active {
+      display: block;
+    }
+    
+    /* Animações */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .animation-delay-100 { animation-delay: 0.1s; }
+    .animation-delay-200 { animation-delay: 0.2s; }
+    .animation-delay-300 { animation-delay: 0.3s; }
+    
+    /* Estilos específicos para configurações */
+    .tab {
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .tab:hover {
+      background-color: #F5F6FA;
+    }
+    
+    .tab.active {
+      background-color: rgba(255, 122, 0, 0.1);
+      color: #FF7A00;
+      font-weight: 500;
+    }
+    
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #1F2933;
+      border-bottom: 1px solid #E4E6EB;
+      padding-bottom: 0.5rem;
+    }
+    
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #E4E6EB;
+      border-radius: 8px;
+      background-color: white;
+      transition: border-color 0.2s ease;
+      font-size: 0.875rem;
+    }
+    
+    .input:focus {
+      outline: none;
+      border-color: #FF7A00;
+      box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.1);
+    }
+    
+    .btn-primary {
+      background-color: #FF7A00;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn-primary:hover {
+      background-color: #E66E00;
+    }
+    
+    .setting-card {
+      background-color: #F5F6FA;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #E4E6EB;
+    }
+    
+    .setting-card label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #1F2933;
+    }
+    
+    .stat-card {
+      background-color: #F5F6FA;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #E4E6EB;
+      text-align: center;
+    }

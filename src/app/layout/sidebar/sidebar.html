@@ -1,0 +1,108 @@
+<!-- Sidebar - Desktop -->
+<aside class="hidden lg:flex w-64 bg-dark text-white flex-col h-full">
+  <!-- Cabeçalho fixo -->
+  <div class="h-16 flex items-center px-6 bg-dark-soft border-b border-dark shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+        <i class="fas fa-store text-white"></i>
+      </div>
+      <span class="text-lg font-bold text-primary">Meu Mercado</span>
+    </div>
+  </div>
+
+  <!-- Perfil fixo -->
+  <div class="px-4 py-4 border-b border-dark-soft shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center">
+        <span class="font-semibold text-white">{{ user.initials }}</span>
+      </div>
+      <div>
+        <p class="font-medium">{{ user.name }}</p>
+        <p class="text-xs text-gray-400">{{ user.role }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu com scroll -->
+  <nav class="flex-1 min-h-0 overflow-y-auto px-3 py-6 space-y-1">
+    <a 
+      *ngFor="let item of menuItems" 
+      [routerLink]="item.link" 
+      routerLinkActive="bg-primary text-white"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center px-4 py-3 rounded-lg text-white hover:bg-dark-soft text-sm transition-colors"
+    >
+      <i [class]="item.icon + ' w-5 text-center'"></i>
+      <span class="ml-3">{{ item.name }}</span>
+      <span 
+        *ngIf="item.badge" 
+        [ngClass]="getBadgeClasses(item)"
+        class="ml-auto text-xs font-medium px-2 py-1 rounded"
+      >
+        {{ item.badge }}
+      </span>
+    </a>
+  </nav>
+
+  <!-- Botão fixo -->
+  <div class="px-4 py-4 border-t border-dark-soft shrink-0">
+    <button class="flex items-center justify-center w-full py-2 rounded-lg bg-primary hover:bg-primary-dark transition-colors text-white">
+      <i class="fas fa-plus mr-2"></i>
+      <span>Novo Relatório</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Sidebar - Mobile -->
+ <aside [ngClass]="getMenuClasses()">
+  <div class="h-16 flex items-center justify-between px-6 bg-dark-soft border-b border-dark">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+        <i class="fas fa-store text-white"></i>
+      </div>
+      <span class="text-lg font-bold text-primary">Meu Mercado</span>
+    </div>
+    <button (click)="onCloseMenu()" class="text-white">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="px-4 py-4 border-b border-dark-soft">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-primary-light flex items-center justify-center">
+        <span class="font-semibold text-white">{{ user.initials }}</span>
+      </div>
+      <div>
+        <p class="font-medium">{{ user.name }}</p>
+        <p class="text-xs text-gray-400">{{ user.role }}</p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+    <a 
+      *ngFor="let item of menuItems" 
+      [routerLink]="item.link" 
+      routerLinkActive="bg-primary text-white"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center px-4 py-3 rounded-lg text-white hover:bg-dark-soft text-sm transition-colors"
+      (click)="onCloseMenu()"
+    >
+      <i [class]="item.icon + ' w-5 text-center'"></i>
+      <span class="ml-3">{{ item.name }}</span>
+      <span 
+        *ngIf="item.badge" 
+        [ngClass]="getBadgeClasses(item)"
+      >
+        {{ item.badge }}
+      </span>
+    </a>
+  </nav>
+
+  <div class="px-4 py-4 border-t border-dark-soft">
+    <button class="flex items-center justify-center w-full py-2 rounded-lg bg-primary hover:bg-primary-dark transition-colors text-white">
+      <i class="fas fa-plus mr-2"></i>
+      <span>Novo Relatório</span>
+    </button>
+  </div>
+</aside> 

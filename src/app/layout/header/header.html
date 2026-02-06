@@ -1,0 +1,26 @@
+<header class="h-16 bg-card border-b border-border flex items-center justify-between px-4 lg:px-6">
+  <div class="flex items-center gap-4">
+    <button (click)="onOpenMenu()" class="lg:hidden p-2 rounded-lg hover:bg-background">
+      <i class="fas fa-bars text-gray-500"></i>
+    </button>
+    <h1 class="text-lg lg:text-xl font-semibold">{{ pageTitle }}</h1>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <div class="hidden sm:block">
+      <span class="px-3 py-1 rounded-full bg-background text-sm text-gray-600">
+        <i class="far fa-clock mr-1"></i>
+        {{ currentDate }}
+      </span>
+    </div>
+    <button class="relative p-2 rounded-lg hover:bg-background">
+      <i class="fas fa-bell text-gray-500"></i>
+      <span class="absolute top-1 right-1 w-2 h-2 bg-danger rounded-full"></span>
+    </button>
+    <div class="lg:hidden flex items-center">
+      <div class="w-8 h-8 rounded-full bg-primary-light flex items-center justify-center">
+        <span class="font-semibold text-white text-sm">{{ user.initials }}</span>
+      </div>
+    </div>
+  </div>
+</header>

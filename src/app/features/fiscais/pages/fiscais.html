@@ -1,0 +1,654 @@
+ <main class="flex-1 p-4 lg:p-6">
+        <!-- Header com estatísticas -->
+        <div class="mb-6">
+          <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl font-bold text-text-primary">Gestão de Fiscais</h1>
+              <p class="text-sm text-text-secondary mt-1">
+                Registo, controlo e monitorização dos fiscais do mercado
+              </p>
+            </div>
+
+            <div class="flex gap-3">
+              <button
+                onclick="exportFiscals()"
+                class="px-4 py-2.5 border border-border rounded-lg hover:bg-background flex items-center gap-2"
+              >
+                <i class="fas fa-file-export"></i>
+                Exportar Lista
+              </button>
+              <button
+                onclick="openModal('createFiscalModal')"
+                class="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg flex items-center gap-2 font-medium"
+              >
+                <i class="fas fa-plus"></i>
+                Novo Fiscal
+              </button>
+            </div>
+          </div>
+
+          <!-- Estatísticas dos fiscais -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="stat-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Fiscais Ativos</p>
+                  <p class="text-2xl font-bold mt-1">14</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center">
+                  <i class="fas fa-user-check text-success"></i>
+                </div>
+              </div>
+              <p class="text-xs text-success mt-2">
+                <i class="fas fa-circle text-xs mr-1 pulse-active"></i> 12 em serviço
+              </p>
+            </div>
+
+            <div class="stat-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Em Turno de Manhã</p>
+                  <p class="text-2xl font-bold mt-1">8</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <i class="fas fa-sun text-primary"></i>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">07:00 - 15:00</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Em Turno de Tarde</p>
+                  <p class="text-2xl font-bold mt-1">6</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-warning/10 flex items-center justify-center">
+                  <i class="fas fa-moon text-warning"></i>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">15:00 - 23:00</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Suspensos</p>
+                  <p class="text-2xl font-bold mt-1">2</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                  <i class="fas fa-user-slash text-gray-500"></i>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">Sem acesso ao sistema</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sistema de gestão de fiscais -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+          <!-- Filtros e busca -->
+          <div class="lg:col-span-1">
+            <div class="bg-white rounded-xl border border-border p-6 shadow-sm">
+              <h3 class="text-lg font-semibold mb-4">Filtros e Busca</h3>
+              
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Buscar Fiscal</label>
+                  <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input
+                      type="text"
+                      placeholder="Nome, BI ou contacto"
+                      class="w-full border border-border rounded-lg pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      id="searchFiscal"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                  <select class="w-full border border-border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" id="statusFilter">
+                    <option value="all">Todos os status</option>
+                    <option value="active">Ativo</option>
+                    <option value="on_break">Em Pausa</option>
+                    <option value="offline">Offline</option>
+                    <option value="suspended">Suspenso</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Mercado</label>
+                  <select class="w-full border border-border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" id="marketFilter">
+                    <option value="all">Todos os mercados</option>
+                    <option value="km30">Mercado KM 30</option>
+                    <option value="central">Mercado Central</option>
+                    <option value="saopaulo">Mercado São Paulo</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Turno</label>
+                  <select class="w-full border border-border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30" id="shiftFilter">
+                    <option value="all">Todos os turnos</option>
+                    <option value="morning">Manhã (07:00-15:00)</option>
+                    <option value="afternoon">Tarde (15:00-23:00)</option>
+                    <option value="night">Noite (23:00-07:00)</option>
+                  </select>
+                </div>
+
+                <!-- Filtros rápidos -->
+                <div class="pt-4 border-t border-border">
+                  <p class="text-sm font-medium text-gray-700 mb-2">Filtros Rápidos</p>
+                  <div class="space-y-2">
+                    <button onclick="filterByStatus('active')" class="w-full text-left px-3 py-2 rounded-lg bg-success/10 text-success hover:bg-success/20 text-sm">
+                      <i class="fas fa-user-check mr-2"></i> Ativos (12)
+                    </button>
+                    <button onclick="filterByStatus('on_break')" class="w-full text-left px-3 py-2 rounded-lg bg-warning/10 text-warning hover:bg-warning/20 text-sm">
+                      <i class="fas fa-coffee mr-2"></i> Em Pausa (1)
+                    </button>
+                    <button onclick="filterByStatus('suspended')" class="w-full text-left px-3 py-2 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 text-sm">
+                      <i class="fas fa-user-slash mr-2"></i> Suspensos (2)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ações em lote -->
+              <div class="mt-6 pt-6 border-t border-border">
+                <h4 class="text-sm font-medium text-gray-700 mb-3">Ações em Lote</h4>
+                <div class="space-y-2">
+                  <button onclick="assignShifts()" class="w-full px-3 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 text-sm flex items-center gap-2">
+                    <i class="fas fa-calendar-alt"></i> Atribuir Turnos
+                  </button>
+                  <button onclick="sendNotification()" class="w-full px-3 py-2 rounded-lg bg-dark/10 text-dark hover:bg-dark/20 text-sm flex items-center gap-2">
+                    <i class="fas fa-bell"></i> Enviar Notificação
+                  </button>
+                  <button onclick="generateReport()" class="w-full px-3 py-2 rounded-lg bg-success/10 text-success hover:bg-success/20 text-sm flex items-center gap-2">
+                    <i class="fas fa-file-alt"></i> Gerar Relatório
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de fiscais -->
+          <div class="lg:col-span-3">
+            <div class="bg-white rounded-xl border border-border p-6 shadow-sm mb-6">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Fiscais Registados</h3>
+                <div class="flex items-center gap-2 text-sm text-gray-500">
+                  <i class="fas fa-info-circle"></i>
+                  <span>Mostrando 6 de 14 fiscais</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="fiscalsGrid">
+                <!-- Fiscal 1: Ativo em serviço -->
+                <div class="fiscal-card" data-status="active" data-market="km30" data-shift="morning">
+                  <div class="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 class="font-bold text-text-primary text-lg">João Manuel</h3>
+                      <p class="text-sm text-text-secondary mt-1">BI: 004589632LA049</p>
+                    </div>
+                    <span class="status-badge status-active">
+                      <i class="fas fa-circle text-xs mr-1 pulse-active"></i> Ativo
+                    </span>
+                  </div>
+
+                  <div class="space-y-3 mb-4">
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-store w-4 mr-2 text-primary"></i>
+                      <span>Mercado: <strong class="text-text-primary">KM 30</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-clock w-4 mr-2 text-primary"></i>
+                      <span>Turno: <strong class="text-text-primary">Manhã (07:00-15:00)</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-cash-register w-4 mr-2 text-primary"></i>
+                      <span>POS: <strong class="text-text-primary">Nº 003</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-phone w-4 mr-2 text-primary"></i>
+                      <span>Contacto: <strong class="text-text-primary">923 456 789</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- Estatísticas do dia -->
+                  <div class="mb-4 p-3 rounded-lg bg-success/5 border border-success/10">
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-sm font-medium text-success">Hoje: 124 cobranças</span>
+                      <span class="text-xs text-success bg-success/10 px-2 py-0.5 rounded">+12%</span>
+                    </div>
+                    <p class="text-xs text-gray-600">1.245.000 Kz arrecadados</p>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      onclick="editFiscal('João Manuel')"
+                      class="flex-1 border border-primary text-primary rounded-lg px-3 py-2 hover:bg-primary/10 text-sm font-medium flex items-center justify-center gap-2"
+                    >
+                      <i class="fas fa-edit"></i> Editar
+                    </button>
+
+                    <button
+                      onclick="openActionMenu(this)"
+                      class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background flex items-center justify-center"
+                    >
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Fiscal 2: Ativo em pausa -->
+                <div class="fiscal-card" data-status="on_break" data-market="km30" data-shift="morning">
+                  <div class="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 class="font-bold text-text-primary text-lg">Carlos Silva</h3>
+                      <p class="text-sm text-text-secondary mt-1">BI: 005487963LA015</p>
+                    </div>
+                    <span class="status-badge status-on-break">
+                      <i class="fas fa-coffee text-xs mr-1"></i> Em Pausa
+                    </span>
+                  </div>
+
+                  <div class="space-y-3 mb-4">
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-store w-4 mr-2 text-primary"></i>
+                      <span>Mercado: <strong class="text-text-primary">KM 30</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-clock w-4 mr-2 text-primary"></i>
+                      <span>Turno: <strong class="text-text-primary">Manhã (07:00-15:00)</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-cash-register w-4 mr-2 text-primary"></i>
+                      <span>POS: <strong class="text-text-primary">Nº 002</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-phone w-4 mr-2 text-primary"></i>
+                      <span>Contacto: <strong class="text-text-primary">924 567 890</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- Estatísticas do dia -->
+                  <div class="mb-4 p-3 rounded-lg bg-warning/5 border border-warning/10">
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-sm font-medium text-warning">Hoje: 87 cobranças</span>
+                      <span class="text-xs text-warning bg-warning/10 px-2 py-0.5 rounded">+5%</span>
+                    </div>
+                    <p class="text-xs text-gray-600">870.000 Kz arrecadados</p>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      onclick="editFiscal('Carlos Silva')"
+                      class="flex-1 border border-primary text-primary rounded-lg px-3 py-2 hover:bg-primary/10 text-sm font-medium flex items-center justify-center gap-2"
+                    >
+                      <i class="fas fa-edit"></i> Editar
+                    </button>
+
+                    <button
+                      onclick="openActionMenu(this)"
+                      class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background flex items-center justify-center"
+                    >
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Fiscal 3: Offline -->
+                <div class="fiscal-card" data-status="offline" data-market="central" data-shift="afternoon">
+                  <div class="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 class="font-bold text-text-primary text-lg">Ana Martins</h3>
+                      <p class="text-sm text-text-secondary mt-1">BI: 006321987LA078</p>
+                    </div>
+                    <span class="status-badge status-offline">
+                      <i class="fas fa-wifi-slash text-xs mr-1"></i> Offline
+                    </span>
+                  </div>
+
+                  <div class="space-y-3 mb-4">
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-store w-4 mr-2 text-primary"></i>
+                      <span>Mercado: <strong class="text-text-primary">Central</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-clock w-4 mr-2 text-primary"></i>
+                      <span>Turno: <strong class="text-text-primary">Tarde (15:00-23:00)</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-cash-register w-4 mr-2 text-primary"></i>
+                      <span>POS: <strong class="text-text-primary">N/A</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-phone w-4 mr-2 text-primary"></i>
+                      <span>Contacto: <strong class="text-text-primary">925 678 901</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- Última atividade -->
+                  <div class="mb-4 p-3 rounded-lg bg-gray-100">
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-sm font-medium text-gray-600">Última atividade:</span>
+                      <span class="text-xs text-gray-500">14:30</span>
+                    </div>
+                    <p class="text-xs text-gray-600">Folga programada</p>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      onclick="editFiscal('Ana Martins')"
+                      class="flex-1 border border-primary text-primary rounded-lg px-3 py-2 hover:bg-primary/10 text-sm font-medium flex items-center justify-center gap-2"
+                    >
+                      <i class="fas fa-edit"></i> Editar
+                    </button>
+
+                    <button
+                      onclick="openActionMenu(this)"
+                      class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background flex items-center justify-center"
+                    >
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Fiscal 4: Suspenso -->
+                <div class="fiscal-card" data-status="suspended" data-market="km30" data-shift="morning">
+                  <div class="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 class="font-bold text-text-primary text-lg">Pedro Santos</h3>
+                      <p class="text-sm text-text-secondary mt-1">BI: 007456321LA123</p>
+                    </div>
+                    <span class="status-badge status-suspended">
+                      <i class="fas fa-ban text-xs mr-1"></i> Suspenso
+                    </span>
+                  </div>
+
+                  <div class="space-y-3 mb-4">
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-store w-4 mr-2 text-primary"></i>
+                      <span>Mercado: <strong class="text-text-primary">KM 30</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-clock w-4 mr-2 text-primary"></i>
+                      <span>Turno: <strong class="text-text-primary">Manhã (07:00-15:00)</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-cash-register w-4 mr-2 text-primary"></i>
+                      <span>POS: <strong class="text-text-primary">Bloqueado</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-calendar-times w-4 mr-2 text-primary"></i>
+                      <span>Desde: <strong class="text-text-primary">10 Out 2023</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- Motivo da suspensão -->
+                  <div class="mb-4 p-3 rounded-lg bg-danger/5 border border-danger/10">
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-sm font-medium text-danger">Motivo da suspensão:</span>
+                    </div>
+                    <p class="text-xs text-gray-600">Violação do código de conduta</p>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      onclick="reactivateFiscal('Pedro Santos')"
+                      class="flex-1 border border-success text-success rounded-lg px-3 py-2 hover:bg-success/10 text-sm font-medium flex items-center justify-center gap-2"
+                    >
+                      <i class="fas fa-redo"></i> Reativar
+                    </button>
+
+                    <button
+                      onclick="openActionMenu(this)"
+                      class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background flex items-center justify-center"
+                    >
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Fiscal 5: Ativo turno tarde -->
+                <div class="fiscal-card" data-status="active" data-market="saopaulo" data-shift="afternoon">
+                  <div class="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 class="font-bold text-text-primary text-lg">Maria João</h3>
+                      <p class="text-sm text-text-secondary mt-1">BI: 008963214LA045</p>
+                    </div>
+                    <span class="status-badge status-active">
+                      <i class="fas fa-circle text-xs mr-1 pulse-active"></i> Ativo
+                    </span>
+                  </div>
+
+                  <div class="space-y-3 mb-4">
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-store w-4 mr-2 text-primary"></i>
+                      <span>Mercado: <strong class="text-text-primary">São Paulo</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-clock w-4 mr-2 text-primary"></i>
+                      <span>Turno: <strong class="text-text-primary">Tarde (15:00-23:00)</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-cash-register w-4 mr-2 text-primary"></i>
+                      <span>POS: <strong class="text-text-primary">Nº 005</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-phone w-4 mr-2 text-primary"></i>
+                      <span>Contacto: <strong class="text-text-primary">926 789 012</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- Estatísticas do dia -->
+                  <div class="mb-4 p-3 rounded-lg bg-success/5 border border-success/10">
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-sm font-medium text-success">Hoje: 95 cobranças</span>
+                      <span class="text-xs text-success bg-success/10 px-2 py-0.5 rounded">+8%</span>
+                    </div>
+                    <p class="text-xs text-gray-600">950.000 Kz arrecadados</p>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      onclick="editFiscal('Maria João')"
+                      class="flex-1 border border-primary text-primary rounded-lg px-3 py-2 hover:bg-primary/10 text-sm font-medium flex items-center justify-center gap-2"
+                    >
+                      <i class="fas fa-edit"></i> Editar
+                    </button>
+
+                    <button
+                      onclick="openActionMenu(this)"
+                      class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background flex items-center justify-center"
+                    >
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Fiscal 6: Novato -->
+                <div class="fiscal-card" data-status="active" data-market="km30" data-shift="morning">
+                  <div class="flex justify-between items-start mb-4">
+                    <div>
+                      <h3 class="font-bold text-text-primary text-lg">Luís Fernandes</h3>
+                      <p class="text-sm text-text-secondary mt-1">BI: 009874563LA089</p>
+                    </div>
+                    <span class="status-badge status-active">
+                      <i class="fas fa-circle text-xs mr-1 pulse-active"></i> Ativo
+                    </span>
+                  </div>
+
+                  <div class="space-y-3 mb-4">
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-store w-4 mr-2 text-primary"></i>
+                      <span>Mercado: <strong class="text-text-primary">KM 30</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-clock w-4 mr-2 text-primary"></i>
+                      <span>Turno: <strong class="text-text-primary">Manhã (07:00-15:00)</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-cash-register w-4 mr-2 text-primary"></i>
+                      <span>POS: <strong class="text-text-primary">Nº 001</strong></span>
+                    </div>
+                    <div class="flex items-center text-sm text-text-secondary">
+                      <i class="fas fa-user-graduate w-4 mr-2 text-primary"></i>
+                      <span>Experiência: <strong class="text-text-primary">Novato</strong></span>
+                    </div>
+                  </div>
+
+                  <!-- Status de treinamento -->
+                  <div class="mb-4 p-3 rounded-lg bg-primary/5 border border-primary/10">
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-sm font-medium text-primary">Em treinamento:</span>
+                      <span class="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded">80%</span>
+                    </div>
+                    <p class="text-xs text-gray-600">Acompanhado por João Manuel</p>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <button
+                      onclick="editFiscal('Luís Fernandes')"
+                      class="flex-1 border border-primary text-primary rounded-lg px-3 py-2 hover:bg-primary/10 text-sm font-medium flex items-center justify-center gap-2"
+                    >
+                      <i class="fas fa-edit"></i> Editar
+                    </button>
+
+                    <button
+                      onclick="openActionMenu(this)"
+                      class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background flex items-center justify-center"
+                    >
+                      <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paginação -->
+              <div class="flex justify-between items-center mt-8">
+                <p class="text-sm text-text-secondary">
+                  Mostrando <span class="font-medium">6</span> de <span class="font-medium">14</span> fiscais
+                </p>
+                <div class="flex items-center gap-2">
+                  <button class="w-8 h-8 rounded-lg border border-border flex items-center justify-center hover:bg-background">
+                    <i class="fas fa-chevron-left text-gray-500"></i>
+                  </button>
+                  <button class="w-8 h-8 rounded-lg bg-primary text-white">1</button>
+                  <button class="w-8 h-8 rounded-lg border border-border hover:bg-background">2</button>
+                  <button class="w-8 h-8 rounded-lg border border-border hover:bg-background">3</button>
+                  <button class="w-8 h-8 rounded-lg border border-border flex items-center justify-center hover:bg-background">
+                    <i class="fas fa-chevron-right text-gray-500"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calendário de turnos -->
+            <div class="bg-white rounded-xl border border-border p-6 shadow-sm">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Calendário de Turnos - Esta Semana</h3>
+                <button onclick="printSchedule()" class="px-4 py-2 border border-border rounded-lg hover:bg-background text-sm">
+                  <i class="fas fa-print mr-2"></i> Imprimir
+                </button>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead class="bg-background border-b border-border">
+                    <tr>
+                      <th class="text-left py-3 px-4 font-medium text-gray-600">Fiscal</th>
+                      <th class="text-center py-3 px-4 font-medium text-gray-600">Seg</th>
+                      <th class="text-center py-3 px-4 font-medium text-gray-600">Ter</th>
+                      <th class="text-center py-3 px-4 font-medium text-gray-600">Qua</th>
+                      <th class="text-center py-3 px-4 font-medium text-gray-600">Qui</th>
+                      <th class="text-center py-3 px-4 font-medium text-gray-600">Sex</th>
+                      <th class="text-center py-3 px-4 font-medium text-gray-600">Sáb</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b border-border hover:bg-background">
+                      <td class="py-3 px-4 font-medium">João Manuel</td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-gray-100 text-gray-500 text-xs">F</span>
+                      </td>
+                    </tr>
+                    <tr class="border-b border-border hover:bg-background">
+                      <td class="py-3 px-4 font-medium">Carlos Silva</td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                    </tr>
+                    <tr class="border-b border-border hover:bg-background">
+                      <td class="py-3 px-4 font-medium">Ana Martins</td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-gray-100 text-gray-500 text-xs">F</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-warning/10 text-warning text-xs">T</span>
+                      </td>
+                      <td class="py-3 px-4 text-center">
+                        <span class="px-2 py-1 rounded bg-primary/10 text-primary text-xs">M</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="mt-4 flex gap-4 text-xs text-gray-500">
+                  <div class="flex items-center">
+                    <span class="w-3 h-3 rounded bg-primary/10 mr-2"></span>
+                    <span>Manhã (M)</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-3 h-3 rounded bg-warning/10 mr-2"></span>
+                    <span>Tarde (T)</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="w-3 h-3 rounded bg-gray-100 mr-2"></span>
+                    <span>Folga (F)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>

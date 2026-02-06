@@ -1,0 +1,576 @@
+  <!-- Main Content Area -->
+      <main class="flex-1 p-4 lg:p-6">
+        <!-- Header com estatísticas -->
+        <div class="mb-6">
+          <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl font-bold text-text-primary">Gestão de Bancas e Lojas</h1>
+              <p class="text-sm text-text-secondary mt-1">
+                Organização e controlo dos 476 espaços do mercado
+              </p>
+            </div>
+
+            <div class="flex gap-3">
+              <button
+                onclick="exportSpaces()"
+                class="border border-border hover:bg-background px-4 py-2.5 rounded-lg flex items-center gap-2 font-medium transition-all"
+              >
+                <i class="fas fa-file-export"></i>
+                Exportar
+              </button>
+              <button
+                onclick="openModal('createSpaceModal')"
+                class="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg flex items-center gap-2 font-medium transition-all"
+              >
+                <i class="fas fa-plus"></i>
+                Novo Espaço
+              </button>
+            </div>
+          </div>
+
+          <!-- Estatísticas rápidas -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-xl border border-border p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Total Espaços</p>
+                  <p class="text-2xl font-bold mt-1">476</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-dark/10 flex items-center justify-center">
+                  <i class="fas fa-th-large text-dark"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-border p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Ocupados</p>
+                  <p class="text-2xl font-bold text-occupied mt-1">438</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-occupied/10 flex items-center justify-center">
+                  <i class="fas fa-box text-occupied"></i>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">92% taxa de ocupação</p>
+            </div>
+
+            <div class="bg-white rounded-xl border border-border p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Livres</p>
+                  <p class="text-2xl font-bold text-free mt-1">38</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-free/10 flex items-center justify-center">
+                  <i class="fas fa-box-open text-free"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-border p-4 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-gray-500">Em Manutenção</p>
+                  <p class="text-2xl font-bold text-maintenance mt-1">7</p>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-maintenance/10 flex items-center justify-center">
+                  <i class="fas fa-tools text-maintenance"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs e filtros -->
+        <div class="bg-white rounded-xl border border-border p-4 lg:p-6 mb-6 shadow-sm">
+          <div class="flex flex-col lg:flex-row justify-between gap-4 mb-6">
+            <!-- Tabs -->
+            <div class="flex space-x-6 border-b border-border">
+              <button class="pb-3 text-sm font-medium tab-active" onclick="switchTab('list')">
+                <i class="fas fa-list mr-2"></i> Lista de Espaços
+              </button>
+              <button class="pb-3 text-sm font-medium text-gray-600 hover:text-primary" onclick="switchTab('map')">
+                <i class="fas fa-map mr-2"></i> Mapa do Mercado
+              </button>
+              <button class="pb-3 text-sm font-medium text-gray-600 hover:text-primary" onclick="switchTab('zones')">
+                <i class="fas fa-layer-group mr-2"></i> Por Zonas
+              </button>
+            </div>
+
+            <!-- Filtros -->
+            <div class="grid grid-cols-2 lg:flex lg:flex-row gap-3">
+              <select class="border border-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" id="spaceTypeFilter">
+                <option value="all">Tipo: Todos</option>
+                <option value="banca">Banca</option>
+                <option value="box">Box</option>
+                <option value="loja">Loja</option>
+              </select>
+
+              <select class="border border-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" id="statusFilter">
+                <option value="all">Estado: Todos</option>
+                <option value="free">Livre</option>
+                <option value="occupied">Ocupado</option>
+                <option value="maintenance">Em manutenção</option>
+                <option value="reserved">Reservado</option>
+              </select>
+
+              <select class="border border-border rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" id="zoneFilter">
+                <option value="all">Zona: Todas</option>
+                <option value="A">Zona A - Alimentação</option>
+                <option value="B">Zona B - Roupa</option>
+                <option value="C">Zona C - Doméstico</option>
+                <option value="D">Zona D - Serviços</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Barra de pesquisa e filtros rápidos -->
+          <div class="flex flex-col lg:flex-row gap-4">
+            <div class="flex-1 relative">
+              <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+              <input
+                type="text"
+                placeholder="Pesquisar por código, zona ou vendedora"
+                class="w-full border border-border rounded-lg pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                id="searchInput"
+              />
+            </div>
+
+            <!-- Filtros rápidos -->
+            <div class="flex flex-wrap gap-2">
+              <button class="px-3 py-1.5 rounded-full bg-primary text-white text-xs font-medium">
+                Todos (476)
+              </button>
+              <button class="px-3 py-1.5 rounded-full bg-free/10 text-free hover:bg-free/20 text-xs font-medium" onclick="filterByStatus('free')">
+                Livres (38)
+              </button>
+              <button class="px-3 py-1.5 rounded-full bg-occupied/10 text-occupied hover:bg-occupied/20 text-xs font-medium" onclick="filterByStatus('occupied')">
+                Ocupados (438)
+              </button>
+              <button class="px-3 py-1.5 rounded-full bg-maintenance/10 text-maintenance hover:bg-maintenance/20 text-xs font-medium" onclick="filterByStatus('maintenance')">
+                Manutenção (7)
+              </button>
+              <button class="px-3 py-1.5 rounded-full bg-reserved/10 text-reserved hover:bg-reserved/20 text-xs font-medium" onclick="filterByStatus('reserved')">
+                Reservados (12)
+              </button>
+            </div>
+          </div>
+
+          <!-- Legenda de status -->
+          <div class="flex flex-wrap gap-4 mt-4 pt-4 border-t border-border">
+            <div class="flex items-center text-xs">
+              <span class="status-dot status-free"></span>
+              <span class="text-gray-600">Livre</span>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="status-dot status-occupied"></span>
+              <span class="text-gray-600">Ocupado</span>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="status-dot status-maintenance"></span>
+              <span class="text-gray-600">Manutenção</span>
+            </div>
+            <div class="flex items-center text-xs">
+              <span class="status-dot status-reserved"></span>
+              <span class="text-gray-600">Reservado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conteúdo das Tabs -->
+        <!-- Tab 1: Lista de Espaços -->
+        <div id="listTab" class="tab-content">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6" id="spacesGrid">
+            <!-- Espaço 1: Banca Livre -->
+            <div class="space-card bg-white rounded-xl border border-border p-5 shadow-sm transition-all hover:shadow-md" data-type="banca" data-status="free" data-zone="A">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h3 class="font-bold text-text-primary text-lg">Banca A-12</h3>
+                  <p class="text-sm text-text-secondary mt-1">Zona A - Alimentação</p>
+                </div>
+                <span class="text-xs bg-free/10 text-free px-3 py-1.5 rounded-full font-medium">
+                  <span class="status-dot status-free"></span> Livre
+                </span>
+              </div>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-th-large w-4 mr-2 text-primary"></i>
+                  <span>Tipo: <strong class="text-text-primary">Banca</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-ruler-combined w-4 mr-2 text-primary"></i>
+                  <span>Área: <strong class="text-text-primary">4 m²</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-money-bill-wave w-4 mr-2 text-primary"></i>
+                  <span>Taxa: <strong class="text-text-primary">2.000 Kz/dia</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-calendar-alt w-4 mr-2 text-primary"></i>
+                  <span>Última ocupação: <span class="text-gray-500">15 Out</span></span>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button
+                  onclick="assignSpace('Banca A-12')"
+                  class="flex-1 bg-free hover:bg-green-600 text-white rounded-lg px-3 py-2 text-sm font-medium flex items-center justify-center gap-2"
+                >
+                  <i class="fas fa-user-plus"></i> Atribuir
+                </button>
+
+                <button
+                  onclick="openActionMenu(this, 'A-12')"
+                  class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background transition-colors flex items-center justify-center"
+                >
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Espaço 2: Banca Ocupada -->
+            <div class="space-card bg-white rounded-xl border border-border p-5 shadow-sm transition-all hover:shadow-md" data-type="banca" data-status="occupied" data-zone="A">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h3 class="font-bold text-text-primary text-lg">Banca A-07</h3>
+                  <p class="text-sm text-text-secondary mt-1">Zona A - Alimentação</p>
+                </div>
+                <span class="text-xs bg-occupied/10 text-occupied px-3 py-1.5 rounded-full font-medium">
+                  <span class="status-dot status-occupied"></span> Ocupado
+                </span>
+              </div>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-th-large w-4 mr-2 text-primary"></i>
+                  <span>Tipo: <strong class="text-text-primary">Banca</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-user w-4 mr-2 text-primary"></i>
+                  <span>Vendedora: <strong class="text-text-primary">Maria António</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-money-bill-wave w-4 mr-2 text-primary"></i>
+                  <span>Taxa: <strong class="text-text-primary">2.000 Kz/dia</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-calendar-alt w-4 mr-2 text-primary"></i>
+                  <span>Desde: <span class="text-gray-500">5 Set 2023</span></span>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button
+                  onclick="viewDetails('Banca A-07')"
+                  class="flex-1 border border-primary text-primary rounded-lg px-3 py-2 hover:bg-primary/10 text-sm font-medium flex items-center justify-center gap-2"
+                >
+                  <i class="fas fa-eye"></i> Ver Detalhes
+                </button>
+
+                <button
+                  onclick="openActionMenu(this, 'A-07')"
+                  class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background transition-colors flex items-center justify-center"
+                >
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Espaço 3: Box em Manutenção -->
+            <div class="space-card bg-white rounded-xl border border-border p-5 shadow-sm transition-all hover:shadow-md" data-type="box" data-status="maintenance" data-zone="B">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h3 class="font-bold text-text-primary text-lg">Box B-03</h3>
+                  <p class="text-sm text-text-secondary mt-1">Zona B - Roupa</p>
+                </div>
+                <span class="text-xs bg-maintenance/10 text-maintenance px-3 py-1.5 rounded-full font-medium">
+                  <span class="status-dot status-maintenance"></span> Manutenção
+                </span>
+              </div>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-th-large w-4 mr-2 text-primary"></i>
+                  <span>Tipo: <strong class="text-text-primary">Box</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-ruler-combined w-4 mr-2 text-primary"></i>
+                  <span>Área: <strong class="text-text-primary">9 m²</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-tools w-4 mr-2 text-primary"></i>
+                  <span>Problema: <strong class="text-text-primary">Telhado</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-calendar-alt w-4 mr-2 text-primary"></i>
+                  <span>Retorno: <span class="text-gray-500">25 Out</span></span>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button
+                  onclick="markAsReady('Box B-03')"
+                  class="flex-1 border border-maintenance text-maintenance rounded-lg px-3 py-2 hover:bg-maintenance/10 text-sm font-medium flex items-center justify-center gap-2"
+                >
+                  <i class="fas fa-check"></i> Reparado
+                </button>
+
+                <button
+                  onclick="openActionMenu(this, 'B-03')"
+                  class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background transition-colors flex items-center justify-center"
+                >
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Espaço 4: Loja Reservada -->
+            <div class="space-card bg-white rounded-xl border border-border p-5 shadow-sm transition-all hover:shadow-md" data-type="loja" data-status="reserved" data-zone="D">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h3 class="font-bold text-text-primary text-lg">Loja D-15</h3>
+                  <p class="text-sm text-text-secondary mt-1">Zona D - Serviços</p>
+                </div>
+                <span class="text-xs bg-reserved/10 text-reserved px-3 py-1.5 rounded-full font-medium">
+                  <span class="status-dot status-reserved"></span> Reservado
+                </span>
+              </div>
+
+              <div class="space-y-3 mb-4">
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-th-large w-4 mr-2 text-primary"></i>
+                  <span>Tipo: <strong class="text-text-primary">Loja</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-ruler-combined w-4 mr-2 text-primary"></i>
+                  <span>Área: <strong class="text-text-primary">25 m²</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-money-bill-wave w-4 mr-2 text-primary"></i>
+                  <span>Taxa: <strong class="text-text-primary">15.000 Kz/mês</strong></span>
+                </div>
+                <div class="flex items-center text-sm text-text-secondary">
+                  <i class="fas fa-calendar-alt w-4 mr-2 text-primary"></i>
+                  <span>Início: <span class="text-gray-500">1 Nov 2023</span></span>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button
+                  onclick="viewReservation('Loja D-15')"
+                  class="flex-1 border border-reserved text-reserved rounded-lg px-3 py-2 hover:bg-reserved/10 text-sm font-medium flex items-center justify-center gap-2"
+                >
+                  <i class="fas fa-file-contract"></i> Ver Reserva
+                </button>
+
+                <button
+                  onclick="openActionMenu(this, 'D-15')"
+                  class="w-10 border border-border rounded-lg px-3 py-2 hover:bg-background transition-colors flex items-center justify-center"
+                >
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paginação -->
+          <div class="flex justify-between items-center mt-8">
+            <p class="text-sm text-text-secondary">
+              Mostrando <span class="font-medium">4</span> de <span class="font-medium">476</span> espaços
+            </p>
+            <div class="flex items-center gap-2">
+              <button class="w-8 h-8 rounded-lg border border-border flex items-center justify-center hover:bg-background">
+                <i class="fas fa-chevron-left text-gray-500"></i>
+              </button>
+              <button class="w-8 h-8 rounded-lg bg-primary text-white">1</button>
+              <button class="w-8 h-8 rounded-lg border border-border hover:bg-background">2</button>
+              <button class="w-8 h-8 rounded-lg border border-border hover:bg-background">3</button>
+              <span class="px-2 text-gray-500">...</span>
+              <button class="w-8 h-8 rounded-lg border border-border hover:bg-background">48</button>
+              <button class="w-8 h-8 rounded-lg border border-border flex items-center justify-center hover:bg-background">
+                <i class="fas fa-chevron-right text-gray-500"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Mapa do Mercado -->
+        <div id="mapTab" class="tab-content hidden">
+          <div class="bg-white rounded-xl border border-border p-6 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-lg font-semibold">Mapa do Mercado - Zona A (Alimentação)</h3>
+              <select class="border border-border rounded-lg px-3 py-2 text-sm">
+                <option>Zona A - Alimentação</option>
+                <option>Zona B - Roupa</option>
+                <option>Zona C - Doméstico</option>
+                <option>Zona D - Serviços</option>
+              </select>
+            </div>
+
+            <!-- Mapa Grid -->
+            <div class="map-grid grid-cols-10 mb-6" id="marketMap">
+              <!-- Grid será gerado por JavaScript -->
+            </div>
+
+            <div class="flex justify-between items-center mt-6 pt-6 border-t border-border">
+              <div class="text-sm text-gray-600">
+                <i class="fas fa-info-circle mr-2"></i>
+                Clique num espaço para ver detalhes ou editar
+              </div>
+              <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark">
+                <i class="fas fa-print mr-2"></i> Imprimir Mapa
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Por Zonas -->
+        <div id="zonesTab" class="tab-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Zona A -->
+            <div class="bg-white rounded-xl border border-border p-6 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <div>
+                  <h3 class="text-lg font-semibold">Zona A - Alimentação</h3>
+                  <p class="text-sm text-gray-500">Frutas, legumes, peixe, carne</p>
+                </div>
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                  94% ocupado
+                </span>
+              </div>
+              
+              <div class="space-y-4">
+                <div class="flex justify-between text-sm">
+                  <span>Total espaços:</span>
+                  <span class="font-medium">150</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Ocupados:</span>
+                  <span class="font-medium text-occupied">141</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Livres:</span>
+                  <span class="font-medium text-free">9</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Receita mensal:</span>
+                  <span class="font-medium text-success">8.450.000 Kz</span>
+                </div>
+              </div>
+              
+              <button class="w-full mt-6 py-2.5 border border-border rounded-lg hover:bg-background">
+                Ver todos os espaços (150)
+              </button>
+            </div>
+
+            <!-- Zona B -->
+            <div class="bg-white rounded-xl border border-border p-6 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <div>
+                  <h3 class="text-lg font-semibold">Zona B - Roupa</h3>
+                  <p class="text-sm text-gray-500">Vestuário, calçado, acessórios</p>
+                </div>
+                <span class="px-3 py-1 bg-orange-100 text-orange-800 rounded-full text-sm font-medium">
+                  88% ocupado
+                </span>
+              </div>
+              
+              <div class="space-y-4">
+                <div class="flex justify-between text-sm">
+                  <span>Total espaços:</span>
+                  <span class="font-medium">120</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Ocupados:</span>
+                  <span class="font-medium text-occupied">106</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Livres:</span>
+                  <span class="font-medium text-free">14</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Receita mensal:</span>
+                  <span class="font-medium text-success">6.360.000 Kz</span>
+                </div>
+              </div>
+              
+              <button class="w-full mt-6 py-2.5 border border-border rounded-lg hover:bg-background">
+                Ver todos os espaços (120)
+              </button>
+            </div>
+
+            <!-- Zona C -->
+            <div class="bg-white rounded-xl border border-border p-6 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <div>
+                  <h3 class="text-lg font-semibold">Zona C - Doméstico</h3>
+                  <p class="text-sm text-gray-500">Utensílios, eletrodomésticos, decoração</p>
+                </div>
+                <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
+                  85% ocupado
+                </span>
+              </div>
+              
+              <div class="space-y-4">
+                <div class="flex justify-between text-sm">
+                  <span>Total espaços:</span>
+                  <span class="font-medium">100</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Ocupados:</span>
+                  <span class="font-medium text-occupied">85</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Livres:</span>
+                  <span class="font-medium text-free">15</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Receita mensal:</span>
+                  <span class="font-medium text-success">5.100.000 Kz</span>
+                </div>
+              </div>
+              
+              <button class="w-full mt-6 py-2.5 border border-border rounded-lg hover:bg-background">
+                Ver todos os espaços (100)
+              </button>
+            </div>
+
+            <!-- Zona D -->
+            <div class="bg-white rounded-xl border border-border p-6 shadow-sm">
+              <div class="flex justify-between items-center mb-4">
+                <div>
+                  <h3 class="text-lg font-semibold">Zona D - Serviços</h3>
+                  <p class="text-sm text-gray-500">Chaveiro, barbearia, fotocópias</p>
+                </div>
+                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                  92% ocupado
+                </span>
+              </div>
+              
+              <div class="space-y-4">
+                <div class="flex justify-between text-sm">
+                  <span>Total espaços:</span>
+                  <span class="font-medium">106</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Ocupados:</span>
+                  <span class="font-medium text-occupied">98</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Livres:</span>
+                  <span class="font-medium text-free">8</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span>Receita mensal:</span>
+                  <span class="font-medium text-success">4.900.000 Kz</span>
+                </div>
+              </div>
+              
+              <button class="w-full mt-6 py-2.5 border border-border rounded-lg hover:bg-background">
+                Ver todos os espaços (106)
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>

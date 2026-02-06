@@ -1,0 +1,798 @@
+  <main class="flex-1 p-4 lg:p-6">
+        <!-- Header com filtros -->
+        <div class="mb-6">
+          <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+            <div>
+              <h1 class="text-2xl font-bold text-text-primary">Relatórios Analíticos</h1>
+              <p class="text-sm text-text-secondary mt-1">
+                Análise detalhada do desempenho do mercado
+              </p>
+            </div>
+
+            <div class="flex gap-3">
+              <button onclick="exportAllReports()" class="px-4 py-2.5 border border-border rounded-lg hover:bg-background flex items-center gap-2">
+                <i class="fas fa-file-export"></i>
+                Exportar Tudo
+              </button>
+              <button onclick="printReports()" class="px-4 py-2.5 bg-primary text-white rounded-lg hover:bg-primary-dark flex items-center gap-2">
+                <i class="fas fa-print"></i>
+                Imprimir Relatório
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtros principais -->
+          <div class="report-card mb-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+              <h3 class="text-lg font-semibold">Filtros do Relatório</h3>
+              <div class="flex gap-3">
+                <button onclick="applyFilters()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark">
+                  Aplicar Filtros
+                </button>
+                <button onclick="resetFilters()" class="px-4 py-2 border border-border rounded-lg hover:bg-background">
+                  Limpar
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Período</label>
+                <select class="custom-select w-full" id="periodSelect">
+                  <option value="today">Hoje</option>
+                  <option value="yesterday">Ontem</option>
+                  <option value="week" selected>Esta Semana</option>
+                  <option value="month">Este Mês</option>
+                  <option value="quarter">Este Trimestre</option>
+                  <option value="year">Este Ano</option>
+                  <option value="custom">Personalizado</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">De</label>
+                <input type="date" class="custom-select w-full" id="startDate" value="2023-10-01">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Até</label>
+                <input type="date" class="custom-select w-full" id="endDate" value="2023-10-31">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Zona</label>
+                <select class="custom-select w-full" id="zoneSelect">
+                  <option value="all">Todas as zonas</option>
+                  <option value="A">Zona A - Alimentação</option>
+                  <option value="B">Zona B - Roupa</option>
+                  <option value="C">Zona C - Doméstico</option>
+                  <option value="D">Zona D - Serviços</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Filtros avançados -->
+            <div class="mt-4 pt-4 border-t border-border">
+              <button onclick="toggleAdvancedFilters()" class="text-sm text-primary hover:text-primary-dark flex items-center gap-2">
+                <i class="fas fa-sliders-h"></i>
+                Filtros Avançados
+              </button>
+              
+              <div id="advancedFilters" class="hidden mt-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de Espaço</label>
+                    <select class="custom-select w-full" id="spaceTypeSelect">
+                      <option value="all">Todos os tipos</option>
+                      <option value="banca">Banca</option>
+                      <option value="box">Box</option>
+                      <option value="loja">Loja</option>
+                      <option value="quiosque">Quiosque</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Status da Vendedora</label>
+                    <select class="custom-select w-full" id="vendorStatusSelect">
+                      <option value="all">Todos os status</option>
+                      <option value="regular">Regular</option>
+                      <option value="warning">Em Aviso</option>
+                      <option value="irregular">Irregular</option>
+                      <option value="suspended">Suspensa</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Método de Pagamento</label>
+                    <select class="custom-select w-full" id="paymentMethodSelect">
+                      <option value="all">Todos os métodos</option>
+                      <option value="pos">POS (Dinheiro)</option>
+                      <option value="multicaixa">Multicaixa</option>
+                      <option value="mobile">Mobile Banking</option>
+                      <option value="atm">ATM</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sistema de tabs -->
+        <div class="mb-6">
+          <div class="flex space-x-6 border-b border-border mb-6">
+            <button class="pb-3 text-sm font-medium tab-active" onclick="switchTab('overview')">
+              <i class="fas fa-chart-line mr-2"></i> Visão Geral
+            </button>
+            <button class="pb-3 text-sm font-medium text-gray-600 hover:text-primary" onclick="switchTab('financial')">
+              <i class="fas fa-money-bill-wave mr-2"></i> Financeiro
+            </button>
+            <button class="pb-3 text-sm font-medium text-gray-600 hover:text-primary" onclick="switchTab('operations')">
+              <i class="fas fa-cogs mr-2"></i> Operacional
+            </button>
+            <button class="pb-3 text-sm font-medium text-gray-600 hover:text-primary" onclick="switchTab('inspection')">
+              <i class="fas fa-clipboard-check mr-2"></i> Fiscalização
+            </button>
+            <button class="pb-3 text-sm font-medium text-gray-600 hover:text-primary" onclick="switchTab('analytics')">
+              <i class="fas fa-chart-pie mr-2"></i> Analytics
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab: Visão Geral -->
+        <div id="overviewTab" class="tab-content">
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="kpi-card">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-sm text-gray-500">Vendedoras Registadas</p>
+                  <p class="text-2xl font-bold mt-1">512</p>
+                  <div class="flex items-center mt-2">
+                    <span class="kpi-trend trend-up">
+                      <i class="fas fa-arrow-up mr-1"></i> 12%
+                    </span>
+                    <span class="text-xs text-gray-500 ml-2">vs mês passado</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                  <i class="fas fa-user-friends text-primary"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-sm text-gray-500">Vendedoras Regulares</p>
+                  <p class="text-2xl font-bold text-success mt-1">438</p>
+                  <div class="flex items-center mt-2">
+                    <span class="kpi-trend trend-up">
+                      <i class="fas fa-arrow-up mr-1"></i> 8%
+                    </span>
+                    <span class="text-xs text-gray-500 ml-2">85.5% do total</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center">
+                  <i class="fas fa-check-circle text-success"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-sm text-gray-500">Espaços Ocupados</p>
+                  <p class="text-2xl font-bold mt-1">438 / 476</p>
+                  <div class="flex items-center mt-2">
+                    <span class="kpi-trend trend-neutral">
+                      <i class="fas fa-minus mr-1"></i> 0%
+                    </span>
+                    <span class="text-xs text-gray-500 ml-2">92% ocupação</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-warning/10 flex items-center justify-center">
+                  <i class="fas fa-chart-line text-warning"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="text-sm text-gray-500">Receita Mensal</p>
+                  <p class="text-2xl font-bold text-success mt-1">24.8M Kz</p>
+                  <div class="flex items-center mt-2">
+                    <span class="kpi-trend trend-up">
+                      <i class="fas fa-arrow-up mr-1"></i> 15%
+                    </span>
+                    <span class="text-xs text-gray-500 ml-2">vs mês passado</span>
+                  </div>
+                </div>
+                <div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center">
+                  <i class="fas fa-money-bill-wave text-success"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráficos principais -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Receita Mensal -->
+            <div class="report-card">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Receita Mensal</h3>
+                <select class="custom-select text-sm" onchange="updateRevenueChart(this.value)">
+                  <option value="monthly">Mensal</option>
+                  <option value="weekly">Semanal</option>
+                  <option value="daily">Diário</option>
+                </select>
+              </div>
+              <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Distribuição por Zona -->
+            <div class="report-card">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Distribuição por Zona</h3>
+                <select class="custom-select text-sm" onchange="updateZoneDistribution(this.value)">
+                  <option value="revenue">Por Receita</option>
+                  <option value="vendors">Por Vendedoras</option>
+                  <option value="spaces">Por Espaços</option>
+                </select>
+              </div>
+              <div class="chart-container">
+                <canvas id="zoneDistributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Métricas de performance -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Taxa de Ocupação -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-4">Taxa de Ocupação</h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm">Geral</span>
+                    <span class="text-sm font-medium">92%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-primary h-2 rounded-full" style="width: 92%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm">Zona A</span>
+                    <span class="text-sm font-medium">94%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-green-500 h-2 rounded-full" style="width: 94%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm">Zona B</span>
+                    <span class="text-sm font-medium">88%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-blue-500 h-2 rounded-full" style="width: 88%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm">Zona C</span>
+                    <span class="text-sm font-medium">85%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-purple-500 h-2 rounded-full" style="width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status das Vendedoras -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-4">Status das Vendedoras</h3>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="w-3 h-3 rounded-full bg-success mr-3"></div>
+                    <span>Regulares</span>
+                  </div>
+                  <span class="font-medium">438</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="w-3 h-3 rounded-full bg-warning mr-3"></div>
+                    <span>Em Aviso</span>
+                  </div>
+                  <span class="font-medium">18</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="w-3 h-3 rounded-full bg-danger mr-3"></div>
+                    <span>Irregulares</span>
+                  </div>
+                  <span class="font-medium">12</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center">
+                    <div class="w-3 h-3 rounded-full bg-gray-400 mr-3"></div>
+                    <span>Suspensas</span>
+                  </div>
+                  <span class="font-medium">3</span>
+                </div>
+              </div>
+              <div class="mt-6">
+                <div class="chart-container" style="height: 150px;">
+                  <canvas id="vendorStatusChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Métodos de Pagamento -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-4">Métodos de Pagamento</h3>
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm">POS (Dinheiro)</span>
+                    <span class="text-sm font-medium">55%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-primary h-2 rounded-full" style="width: 55%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm">Multicaixa</span>
+                    <span class="text-sm font-medium">34%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-green-500 h-2 rounded-full" style="width: 34%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm">Mobile Banking</span>
+                    <span class="text-sm font-medium">11%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                    <div class="bg-blue-500 h-2 rounded-full" style="width: 11%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6">
+                <div class="chart-container" style="height: 150px;">
+                  <canvas id="paymentMethodsChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Financeiro -->
+        <div id="financialTab" class="tab-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Receita Consolidada -->
+            <div class="report-card lg:col-span-2">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Receita Consolidada</h3>
+                <div class="flex gap-2">
+                  <button class="px-3 py-1 text-sm border border-border rounded hover:bg-background" onclick="updateFinancialChart('daily')">
+                    Diária
+                  </button>
+                  <button class="px-3 py-1 text-sm border border-border rounded hover:bg-background" onclick="updateFinancialChart('weekly')">
+                    Semanal
+                  </button>
+                  <button class="px-3 py-1 text-sm bg-primary text-white rounded" onclick="updateFinancialChart('monthly')">
+                    Mensal
+                  </button>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="financialChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Resumo Financeiro -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-6">Resumo Financeiro</h3>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-sm text-gray-500">Receita do Dia</p>
+                  <p class="text-2xl font-bold text-success mt-1">1.245.000 Kz</p>
+                  <p class="text-xs text-gray-500">124 transações</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Receita Mensal</p>
+                  <p class="text-2xl font-bold text-success mt-1">24.810.000 Kz</p>
+                  <p class="text-xs text-success">+15% vs mês passado</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Dívidas Acumuladas</p>
+                  <p class="text-2xl font-bold text-danger mt-1">1.150.000 Kz</p>
+                  <p class="text-xs text-gray-500">18 vendedoras</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Receita Média por Vendedora</p>
+                  <p class="text-2xl font-bold mt-1">48.500 Kz/mês</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela Financeira Detalhada -->
+          <div class="report-card">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-lg font-semibold">Detalhamento Financeiro</h3>
+              <button onclick="exportFinancialDetails()" class="px-4 py-2 border border-border rounded-lg hover:bg-background text-sm">
+                <i class="fas fa-download mr-2"></i> Exportar
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-background border-b border-border">
+                  <tr>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Data</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Zona</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Receita (Kz)</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Transações</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Método Principal</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Variação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4">Out 2023</td>
+                    <td class="py-3 px-4">Todas</td>
+                    <td class="py-3 px-4 font-medium text-success">24.810.000</td>
+                    <td class="py-3 px-4">2.840</td>
+                    <td class="py-3 px-4">POS (55%)</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-up">
+                        <i class="fas fa-arrow-up mr-1"></i> 15%
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4">Set 2023</td>
+                    <td class="py-3 px-4">Todas</td>
+                    <td class="py-3 px-4 font-medium">21.560.000</td>
+                    <td class="py-3 px-4">2.450</td>
+                    <td class="py-3 px-4">POS (52%)</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-up">
+                        <i class="fas fa-arrow-up mr-1"></i> 8%
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4">Ago 2023</td>
+                    <td class="py-3 px-4">Todas</td>
+                    <td class="py-3 px-4 font-medium">20.000.000</td>
+                    <td class="py-3 px-4">2.310</td>
+                    <td class="py-3 px-4">Multicaixa (48%)</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-down">
+                        <i class="fas fa-arrow-down mr-1"></i> 5%
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Operacional -->
+        <div id="operationsTab" class="tab-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Distribuição de Espaços -->
+            <div class="report-card lg:col-span-2">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Distribuição de Espaços</h3>
+                <select class="custom-select text-sm" onchange="updateSpaceDistribution(this.value)">
+                  <option value="type">Por Tipo</option>
+                  <option value="zone">Por Zona</option>
+                  <option value="status">Por Status</option>
+                </select>
+              </div>
+              <div class="chart-container">
+                <canvas id="spaceDistributionChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Resumo Operacional -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-6">Resumo Operacional</h3>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-sm text-gray-500">Total de Espaços</p>
+                  <p class="text-2xl font-bold mt-1">476</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Bancas</p>
+                  <p class="text-2xl font-bold mt-1">350</p>
+                  <p class="text-xs text-gray-500">74% do total</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Boxes</p>
+                  <p class="text-2xl font-bold mt-1">90</p>
+                  <p class="text-xs text-gray-500">19% do total</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Lojas</p>
+                  <p class="text-2xl font-bold mt-1">36</p>
+                  <p class="text-xs text-gray-500">7% do total</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela Operacional -->
+          <div class="report-card">
+            <h3 class="text-lg font-semibold mb-6">Detalhamento Operacional por Zona</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-background border-b border-border">
+                  <tr>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Zona</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Total Espaços</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Ocupados</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Livres</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Taxa Ocupação</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Vendedoras</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Receita Média</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4 font-medium">Zona A - Alimentação</td>
+                    <td class="py-3 px-4">150</td>
+                    <td class="py-3 px-4">141</td>
+                    <td class="py-3 px-4">9</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-up">94%</span>
+                    </td>
+                    <td class="py-3 px-4">138</td>
+                    <td class="py-3 px-4">8.450.000 Kz</td>
+                  </tr>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4 font-medium">Zona B - Roupa</td>
+                    <td class="py-3 px-4">120</td>
+                    <td class="py-3 px-4">106</td>
+                    <td class="py-3 px-4">14</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-neutral">88%</span>
+                    </td>
+                    <td class="py-3 px-4">104</td>
+                    <td class="py-3 px-4">6.360.000 Kz</td>
+                  </tr>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4 font-medium">Zona C - Doméstico</td>
+                    <td class="py-3 px-4">100</td>
+                    <td class="py-3 px-4">85</td>
+                    <td class="py-3 px-4">15</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-neutral">85%</span>
+                    </td>
+                    <td class="py-3 px-4">83</td>
+                    <td class="py-3 px-4">5.100.000 Kz</td>
+                  </tr>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4 font-medium">Zona D - Serviços</td>
+                    <td class="py-3 px-4">106</td>
+                    <td class="py-3 px-4">98</td>
+                    <td class="py-3 px-4">8</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-up">92%</span>
+                    </td>
+                    <td class="py-3 px-4">96</td>
+                    <td class="py-3 px-4">4.900.000 Kz</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Fiscalização -->
+        <div id="inspectionTab" class="tab-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Métricas de Fiscalização -->
+            <div class="report-card lg:col-span-2">
+              <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold">Evolução das Fiscalizações</h3>
+                <select class="custom-select text-sm" onchange="updateInspectionChart(this.value)">
+                  <option value="monthly">Mensal</option>
+                  <option value="weekly">Semanal</option>
+                  <option value="daily">Diário</option>
+                </select>
+              </div>
+              <div class="chart-container">
+                <canvas id="inspectionChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Resumo de Fiscalização -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-6">Resumo de Fiscalização</h3>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-sm text-gray-500">Fiscalizações Realizadas</p>
+                  <p class="text-2xl font-bold mt-1">1.240</p>
+                  <p class="text-xs text-success">+8% vs mês passado</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Ocorrências Registadas</p>
+                  <p class="text-2xl font-bold mt-1">85</p>
+                  <p class="text-xs text-gray-500">6.8% das fiscalizações</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Vendedoras Irregulares</p>
+                  <p class="text-2xl font-bold text-danger mt-1">33</p>
+                  <p class="text-xs text-gray-500">2.7% do total</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Taxa de Regularidade</p>
+                  <p class="text-2xl font-bold text-success mt-1">97.3%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela de Ocorrências -->
+          <div class="report-card">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-lg font-semibold">Ocorrências Registadas</h3>
+              <button onclick="exportInspectionDetails()" class="px-4 py-2 border border-border rounded-lg hover:bg-background text-sm">
+                <i class="fas fa-download mr-2"></i> Exportar
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-background border-b border-border">
+                  <tr>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Data</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Vendedora</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Tipo</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Descrição</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Gravidade</th>
+                    <th class="text-left py-3 px-4 font-medium text-gray-600">Fiscal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4">15/01/2024</td>
+                    <td class="py-3 px-4">Maria António</td>
+                    <td class="py-3 px-4">Falta de pagamento</td>
+                    <td class="py-3 px-4">Não efetuou pagamento da taxa diária</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-down">Alta</span>
+                    </td>
+                    <td class="py-3 px-4">João Manuel</td>
+                  </tr>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4">10/12/2023</td>
+                    <td class="py-3 px-4">Ana Paulo</td>
+                    <td class="py-3 px-4">Uso indevido</td>
+                    <td class="py-3 px-4">Expandiu área além dos limites</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-neutral">Média</span>
+                    </td>
+                    <td class="py-3 px-4">Carlos Silva</td>
+                  </tr>
+                  <tr class="border-b border-border hover:bg-background">
+                    <td class="py-3 px-4">05/12/2023</td>
+                    <td class="py-3 px-4">Luísa Santos</td>
+                    <td class="py-3 px-4">Higiene</td>
+                    <td class="py-3 px-4">Acumulação de lixo na área</td>
+                    <td class="py-3 px-4">
+                      <span class="kpi-trend trend-neutral">Média</span>
+                    </td>
+                    <td class="py-3 px-4">João Manuel</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Analytics -->
+        <div id="analyticsTab" class="tab-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Correlação Receita x Ocupação -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-6">Correlação: Receita x Ocupação</h3>
+              <div class="chart-container">
+                <canvas id="correlationChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Tendências Temporais -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-6">Tendências Temporais</h3>
+              <div class="chart-container">
+                <canvas id="trendsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Análises Avançadas -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Análise de Segmentação -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-4">Segmentação por Tipo</h3>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-sm font-medium">Bancas (350 unidades)</p>
+                  <div class="flex justify-between text-sm text-gray-600 mt-1">
+                    <span>Receita média: 5.200 Kz/mês</span>
+                    <span>Ocupação: 92%</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-sm font-medium">Boxes (90 unidades)</p>
+                  <div class="flex justify-between text-sm text-gray-600 mt-1">
+                    <span>Receita média: 8.500 Kz/mês</span>
+                    <span>Ocupação: 87%</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="text-sm font-medium">Lojas (36 unidades)</p>
+                  <div class="flex justify-between text-sm text-gray-600 mt-1">
+                    <span>Receita média: 15.000 Kz/mês</span>
+                    <span>Ocupação: 94%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Previsões -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-4">Previsões para Próximo Mês</h3>
+              <div class="space-y-4">
+                <div>
+                  <p class="text-sm text-gray-500">Receita Estimada</p>
+                  <p class="text-2xl font-bold text-success mt-1">26.5M Kz</p>
+                  <p class="text-xs text-success">+7% vs atual</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Taxa de Ocupação</p>
+                  <p class="text-2xl font-bold mt-1">93%</p>
+                  <p class="text-xs text-success">+1 ponto percentual</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500">Novas Vendedoras</p>
+                  <p class="text-2xl font-bold mt-1">+18</p>
+                  <p class="text-xs text-gray-500">Estimativa</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Insights -->
+            <div class="report-card">
+              <h3 class="text-lg font-semibold mb-4">Insights Recomendados</h3>
+              <div class="space-y-3">
+                <div class="p-3 bg-success/5 rounded-lg">
+                  <p class="text-sm font-medium">Zona A com melhor desempenho</p>
+                  <p class="text-xs text-gray-600 mt-1">94% ocupação e maior receita média</p>
+                </div>
+                <div class="p-3 bg-warning/5 rounded-lg">
+                  <p class="text-sm font-medium">Aumentar fiscalização na Zona C</p>
+                  <p class="text-xs text-gray-600 mt-1">Maior taxa de irregularidades</p>
+                </div>
+                <div class="p-3 bg-primary/5 rounded-lg">
+                  <p class="text-sm font-medium">Expandir Mobile Banking</p>
+                  <p class="text-xs text-gray-600 mt-1">Apenas 11% das transações</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>

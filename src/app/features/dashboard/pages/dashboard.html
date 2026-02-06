@@ -1,0 +1,405 @@
+  <!-- Content -->
+      <main class="flex-1 p-4 lg:p-6 space-y-4 lg:space-y-6 overflow-y-auto">
+        
+        <!-- Grid de Estatísticas Principais -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <!-- Vendedoras Registadas -->
+          <div class="bg-white rounded-xl border border-border p-4 lg:p-5 shadow-sm animate-fade-in">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs text-gray-500 font-medium mb-1">Vendedoras Registadas</p>
+                <p class="text-xl lg:text-2xl font-bold">512</p>
+                <p class="text-xs text-gray-400 mt-1">Total registadas</p>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <i class="fas fa-user-friends text-primary"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activas Hoje -->
+          <div class="bg-white rounded-xl border border-border p-4 lg:p-5 shadow-sm animate-fade-in animation-delay-100">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs text-gray-500 font-medium mb-1">Activas Hoje</p>
+                <p class="text-xl lg:text-2xl font-bold text-success">438</p>
+                <p class="text-xs text-success mt-1">85.5% activas</p>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center">
+                <i class="fas fa-check-circle text-success"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bancas Ocupadas -->
+          <div class="bg-white rounded-xl border border-border p-4 lg:p-5 shadow-sm animate-fade-in animation-delay-200">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs text-gray-500 font-medium mb-1">Bancas Ocupadas</p>
+                <p class="text-xl lg:text-2xl font-bold">92%</p>
+                <div class="w-full bg-gray-200 h-1.5 rounded-full mt-2">
+                  <div class="bg-primary h-1.5 rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                <i class="fas fa-chart-line text-primary"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bancas Livres -->
+          <div class="bg-white rounded-xl border border-border p-4 lg:p-5 shadow-sm animate-fade-in animation-delay-300">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs text-gray-500 font-medium mb-1">Bancas Livres</p>
+                <p class="text-xl lg:text-2xl font-bold text-warning">38</p>
+                <p class="text-xs text-gray-400 mt-1">8% disponíveis</p>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-warning/10 flex items-center justify-center">
+                <i class="fas fa-box-open text-warning"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fiscais em Serviço -->
+          <div class="bg-white rounded-xl border border-border p-4 lg:p-5 shadow-sm animate-fade-in">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs text-gray-500 font-medium mb-1">Fiscais em Serviço</p>
+                <p class="text-xl lg:text-2xl font-bold">14</p>
+                <p class="text-xs text-gray-400 mt-1">De 16 escalados</p>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-dark/10 flex items-center justify-center">
+                <i class="fas fa-user-shield text-dark"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Incidentes Hoje -->
+          <div class="bg-white rounded-xl border border-border p-4 lg:p-5 shadow-sm animate-fade-in animation-delay-100">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-xs text-gray-500 font-medium mb-1">Incidentes Hoje</p>
+                <p class="text-xl lg:text-2xl font-bold text-danger">3</p>
+                <p class="text-xs text-danger mt-1">Necessitam atenção</p>
+              </div>
+              <div class="w-10 h-10 rounded-lg bg-danger/10 flex items-center justify-center">
+                <i class="fas fa-exclamation-triangle text-danger"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actividade do Dia e Cobranças -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+          <!-- Actividade do Dia -->
+          <div class="lg:col-span-2 bg-white rounded-xl border border-border p-5 lg:p-6 shadow-sm">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-lg font-semibold flex items-center">
+                <i class="fas fa-calendar-day text-primary mr-2"></i>
+                Actividade do Dia
+              </h2>
+              <span class="text-sm text-gray-500 bg-background px-3 py-1 rounded-full">
+                <i class="far fa-clock mr-1"></i>
+                Atualizado às 14:30
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <!-- Entradas -->
+              <div class="text-center p-4 rounded-lg bg-background">
+                <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-sign-in-alt text-primary text-lg"></i>
+                </div>
+                <p class="text-sm text-gray-600 font-medium">Entradas</p>
+                <p class="text-2xl font-bold mt-1">476</p>
+                <p class="text-xs text-gray-400 mt-1">Vendedoras</p>
+              </div>
+
+              <!-- Saídas -->
+              <div class="text-center p-4 rounded-lg bg-background">
+                <div class="w-12 h-12 rounded-full bg-dark/10 flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-sign-out-alt text-dark text-lg"></i>
+                </div>
+                <p class="text-sm text-gray-600 font-medium">Saídas</p>
+                <p class="text-2xl font-bold mt-1">452</p>
+                <p class="text-xs text-gray-400 mt-1">Vendedoras</p>
+              </div>
+
+              <!-- Novas Vendedoras -->
+              <div class="text-center p-4 rounded-lg bg-background">
+                <div class="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-user-plus text-success text-lg"></i>
+                </div>
+                <p class="text-sm text-gray-600 font-medium">Novas Vendedoras</p>
+                <p class="text-2xl font-bold mt-1">6</p>
+                <p class="text-xs text-success mt-1">+1.2% este mês</p>
+              </div>
+
+              <!-- Suspensões -->
+              <div class="text-center p-4 rounded-lg bg-background">
+                <div class="w-12 h-12 rounded-full bg-danger/10 flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-user-slash text-danger text-lg"></i>
+                </div>
+                <p class="text-sm text-gray-600 font-medium">Suspensões</p>
+                <p class="text-2xl font-bold text-danger mt-1">2</p>
+                <p class="text-xs text-gray-400 mt-1">Por violação</p>
+              </div>
+            </div>
+
+            <!-- Gráfico de Actividade -->
+            <div class="mt-6 pt-6 border-t border-border">
+              <h3 class="text-sm font-medium text-gray-600 mb-4">Movimento por Hora</h3>
+              <div class="h-32">
+                <canvas id="activityChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cobranças -->
+          <div class="bg-white rounded-xl border border-border p-5 lg:p-6 shadow-sm">
+            <h2 class="text-lg font-semibold flex items-center mb-6">
+              <i class="fas fa-money-bill-wave text-primary mr-2"></i>
+              Estado das Cobranças
+            </h2>
+
+            <div class="space-y-4">
+              <!-- Cobranças Hoje -->
+              <div class="p-4 rounded-lg border border-border hover:bg-background transition-colors">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-sm text-gray-600 font-medium">Cobranças Hoje</p>
+                    <p class="text-2xl font-bold text-success mt-1">1.245.000 Kz</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-full bg-success/10 flex items-center justify-center">
+                    <i class="fas fa-check text-success text-lg"></i>
+                  </div>
+                </div>
+                <div class="mt-3 flex justify-between text-xs text-gray-500">
+                  <span>Meta: 1.500.000 Kz</span>
+                  <span class="font-medium">83%</span>
+                </div>
+                <div class="w-full bg-gray-200 h-1.5 rounded-full mt-1">
+                  <div class="bg-success h-1.5 rounded-full" style="width: 83%"></div>
+                </div>
+              </div>
+
+              <!-- Pendentes -->
+              <div class="p-4 rounded-lg border border-border hover:bg-background transition-colors">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-sm text-gray-600 font-medium">Pendentes</p>
+                    <p class="text-2xl font-bold text-warning mt-1">27</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-full bg-warning/10 flex items-center justify-center">
+                    <i class="fas fa-clock text-warning text-lg"></i>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs text-gray-500">
+                  <span>Valor total: 54.000 Kz</span>
+                </div>
+              </div>
+
+              <!-- Atrasadas -->
+              <div class="p-4 rounded-lg border border-border hover:bg-background transition-colors">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-sm text-gray-600 font-medium">Atrasadas</p>
+                    <p class="text-2xl font-bold text-danger mt-1">18</p>
+                  </div>
+                  <div class="w-12 h-12 rounded-full bg-danger/10 flex items-center justify-center">
+                    <i class="fas fa-exclamation-circle text-danger text-lg"></i>
+                  </div>
+                </div>
+                <div class="mt-3 text-xs text-gray-500">
+                  <span>Valor total: 36.000 Kz</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Métodos de Pagamento -->
+            <div class="mt-6 pt-6 border-t border-border">
+              <h3 class="text-sm font-medium text-gray-600 mb-4">Métodos de Pagamento</h3>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">POS (Dinheiro)</span>
+                  <span class="font-medium">55%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Multicaixa</span>
+                  <span class="font-medium">34%</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm">Mobile Banking</span>
+                  <span class="font-medium">11%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alertas Importantes -->
+        <div class="bg-white rounded-xl border-l-4 border-danger border border-border p-5 lg:p-6 shadow-sm">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-semibold text-danger flex items-center">
+              <i class="fas fa-exclamation-triangle mr-2"></i>
+              Alertas Importantes
+            </h2>
+            <span class="text-xs text-danger bg-danger/10 px-2 py-1 rounded-full">3 alertas activos</span>
+          </div>
+
+          <ul class="space-y-3">
+            <li class="flex items-start p-3 rounded-lg bg-danger/5 hover:bg-danger/10 transition-colors">
+              <div class="w-8 h-8 rounded-full bg-danger/20 flex items-center justify-center mr-3 mt-0.5">
+                <i class="fas fa-exclamation text-danger text-sm"></i>
+              </div>
+              <div>
+                <p class="font-medium">5 bancas ocupadas sem pagamento</p>
+                <p class="text-sm text-gray-600 mt-1">Sectores A-12, B-07, C-03, D-15, E-08</p>
+                <button class="text-xs text-danger font-medium mt-2 hover:underline">Ver detalhes →</button>
+              </div>
+            </li>
+            
+            <li class="flex items-start p-3 rounded-lg bg-warning/5 hover:bg-warning/10 transition-colors">
+              <div class="w-8 h-8 rounded-full bg-warning/20 flex items-center justify-center mr-3 mt-0.5">
+                <i class="fas fa-wifi text-warning text-sm"></i>
+              </div>
+              <div>
+                <p class="font-medium">POS Nº3 está offline</p>
+                <p class="text-sm text-gray-600 mt-1">Sector C - Desde 10:45 AM. Técnico notificado.</p>
+                <button class="text-xs text-warning font-medium mt-2 hover:underline">Ver relatório →</button>
+              </div>
+            </li>
+            
+            <li class="flex items-start p-3 rounded-lg bg-dark/5 hover:bg-dark/10 transition-colors">
+              <div class="w-8 h-8 rounded-full bg-dark/20 flex items-center justify-center mr-3 mt-0.5">
+                <i class="fas fa-user text-dark text-sm"></i>
+              </div>
+              <div>
+                <p class="font-medium">Fiscal Carlos sem sessão activa</p>
+                <p class="text-sm text-gray-600 mt-1">Último acesso 08:30 AM. Já escalado para hoje.</p>
+                <button class="text-xs text-dark font-medium mt-2 hover:underline">Contactar →</button>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Ações Rápidas -->
+          <div class="mt-6 pt-6 border-t border-border">
+            <h3 class="text-sm font-medium text-gray-600 mb-4">Ações Rápidas</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <button class="py-2 px-3 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-medium">
+                <i class="fas fa-print mr-1"></i> Relatório Diário
+              </button>
+              <button class="py-2 px-3 rounded-lg bg-success/10 text-success hover:bg-success/20 transition-colors text-sm font-medium">
+                <i class="fas fa-sync mr-1"></i> Actualizar Dados
+              </button>
+              <button class="py-2 px-3 rounded-lg bg-warning/10 text-warning hover:bg-warning/20 transition-colors text-sm font-medium">
+                <i class="fas fa-envelope mr-1"></i> Notificar Fiscais
+              </button>
+              <button class="py-2 px-3 rounded-lg bg-danger/10 text-danger hover:bg-danger/20 transition-colors text-sm font-medium">
+                <i class="fas fa-flag mr-1"></i> Reportar Problema
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumo Final -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
+          <!-- Desempenho do Dia -->
+          <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-5 lg:p-6">
+            <h3 class="text-lg font-semibold mb-4">Desempenho do Dia</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm">Taxa de Ocupação</span>
+                  <span class="text-sm font-medium">92%</span>
+                </div>
+                <div class="w-full bg-white/50 h-2 rounded-full overflow-hidden">
+                  <div class="bg-primary h-full rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm">Cobranças vs Meta</span>
+                  <span class="text-sm font-medium">83%</span>
+                </div>
+                <div class="w-full bg-white/50 h-2 rounded-full overflow-hidden">
+                  <div class="bg-success h-full rounded-full" style="width: 83%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm">Satisfação Fiscais</span>
+                  <span class="text-sm font-medium">88%</span>
+                </div>
+                <div class="w-full bg-white/50 h-2 rounded-full overflow-hidden">
+                  <div class="bg-warning h-full rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Próximas Ações -->
+          <div class="bg-white rounded-xl border border-border p-5 lg:p-6 shadow-sm">
+            <h3 class="text-lg font-semibold mb-4 flex items-center">
+              <i class="fas fa-tasks text-primary mr-2"></i>
+              Próximas Ações
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-center">
+                <div class="w-2 h-2 rounded-full bg-primary mr-3"></div>
+                <span class="text-sm">Verificar bancas sem pagamento</span>
+              </li>
+              <li class="flex items-center">
+                <div class="w-2 h-2 rounded-full bg-warning mr-3"></div>
+                <span class="text-sm">Relatório de incidentes (16:00)</span>
+              </li>
+              <li class="flex items-center">
+                <div class="w-2 h-2 rounded-full bg-success mr-3"></div>
+                <span class="text-sm">Encerramento do dia (18:00)</span>
+              </li>
+              <li class="flex items-center">
+                <div class="w-2 h-2 rounded-full bg-danger mr-3"></div>
+                <span class="text-sm">Reunião com administração (18:30)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contactos Urgentes -->
+          <div class="bg-white rounded-xl border border-border p-5 lg:p-6 shadow-sm">
+            <h3 class="text-lg font-semibold mb-4 flex items-center">
+              <i class="fas fa-phone-alt text-primary mr-2"></i>
+              Contactos Urgentes
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-background">
+                <div>
+                  <p class="font-medium text-sm">Administração</p>
+                  <p class="text-xs text-gray-500">Sr. António</p>
+                </div>
+                <a href="tel:+244912345678" class="text-primary hover:text-primary-dark">
+                  <i class="fas fa-phone"></i>
+                </a>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-background">
+                <div>
+                  <p class="font-medium text-sm">Suporte Técnico</p>
+                  <p class="text-xs text-gray-500">POS Offline</p>
+                </div>
+                <a href="tel:+244922345678" class="text-primary hover:text-primary-dark">
+                  <i class="fas fa-phone"></i>
+                </a>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-lg bg-background">
+                <div>
+                  <p class="font-medium text-sm">Fiscal Carlos</p>
+                  <p class="text-xs text-gray-500">Sessão inactiva</p>
+                </div>
+                <a href="tel:+244932345678" class="text-primary hover:text-primary-dark">
+                  <i class="fas fa-phone"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
